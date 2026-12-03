@@ -1,40 +1,64 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff1f5"><title>Chuyện chúng mình ❤️</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff1f5">
+<title>Chuyện chúng mình ❤️</title>
 <link rel="stylesheet" href="css/style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="bg-hearts" aria-hidden="true">♥　♡　　 ♥　　♡　 ♥</div>
 <main class="shell">
-  <header class="top"><div class="brand">♡ Chuyện chúng mình</div><button id="logoutBtn" class="ghost hidden">Đăng xuất</button></header>
-  <section id="authView" class="panel auth">
-    <div class="eyebrow">A LITTLE LOVE STORY</div><h1>Mỗi ngày bên nhau<br><span>là một điều kỳ diệu.</span></h1>
-    <p class="muted">Đăng nhập để lưu giữ câu chuyện tình yêu của hai bạn.</p>
-    <div class="tabs"><button id="loginTab" class="active">Đăng nhập</button><button id="signupTab">Đăng ký</button></div>
-    <form id="authForm"><label>Email<input id="email" type="email" placeholder="you@example.com" required></label><label>Mật khẩu<input id="password" type="password" minlength="6" placeholder="Ít nhất 6 ký tự" required></label><button class="primary full" id="authSubmit">Đăng nhập</button></form>
-    <p id="authMsg" class="notice"></p>
-  </section>
-  <section id="appView" class="hidden">
+  <header class="top"><div class="brand">♡ Chuyện chúng mình</div></header>
+  <section id="appView">
     <section class="hero panel">
-      <div class="eyebrow">OUR LOVE STORY</div><h1 id="coupleTitle">Tên hai bạn ❤️</h1><p class="muted">Đã cùng nhau đi qua</p>
-      <div class="counter"><div><strong id="days">0</strong><small>NGÀY</small></div><div><strong id="hours">00</strong><small>GIỜ</small></div><div><strong id="minutes">00</strong><small>PHÚT</small></div><div><strong id="seconds">00</strong><small>GIÂY</small></div></div>
+      <div class="eyebrow">OUR LOVE STORY</div>
+      <h1 id="coupleTitle">Tên hai bạn ❤️</h1>
+      <p class="muted">Đã cùng nhau đi qua</p>
+      <div class="counter">
+        <div><strong id="days">0</strong><small>NGÀY</small></div>
+        <div><strong id="hours">00</strong><small>GIỜ</small></div>
+        <div><strong id="minutes">00</strong><small>PHÚT</small></div>
+        <div><strong id="seconds">00</strong><small>GIÂY</small></div>
+      </div>
       <p class="since">Bắt đầu từ <b id="startLabel">—</b></p>
       <div class="heart">♥</div>
     </section>
-    <section class="panel settings"><div class="section-head"><div><div class="eyebrow">OUR BEGINNING</div><h2>Thông tin của chúng mình</h2></div></div>
-      <form id="coupleForm" class="form-grid"><label>Tên bạn<input id="name1" placeholder="Tên của bạn" required></label><label>Tên người ấy<input id="name2" placeholder="Tên người ấy" required></label><label class="wide">Ngày bắt đầu yêu<input id="startDate" type="datetime-local" required></label><button class="primary wide">Lưu thông tin ❤️</button></form><p id="coupleMsg" class="notice"></p>
+    <section class="panel settings">
+      <div class="section-head"><div><div class="eyebrow">OUR BEGINNING</div><h2>Thông tin của chúng mình</h2></div></div>
+      <form id="coupleForm" class="form-grid">
+        <label>Tên bạn<input id="name1" placeholder="Tên của bạn" required></label>
+        <label>Tên người ấy<input id="name2" placeholder="Tên người ấy" required></label>
+        <label class="wide">Ngày bắt đầu yêu<input id="startDate" type="datetime-local" required></label>
+        <button class="primary wide">Lưu thông tin ❤️</button>
+      </form>
+      <p id="coupleMsg" class="notice"></p>
     </section>
-    <section class="panel"><div class="section-head"><div><div class="eyebrow">LITTLE MOMENTS</div><h2>Nhật ký yêu thương</h2></div></div>
-      <form id="memoryForm"><label>Tiêu đề<input id="memoryTitle" maxlength="100" placeholder="Một ngày thật đáng nhớ..." required></label><label>Lời nhắn<textarea id="memoryBody" rows="3" placeholder="Viết điều bạn muốn lưu giữ..."></textarea></label><button class="primary">Lưu kỷ niệm</button></form><div id="memories" class="memories"></div>
+    <section class="panel">
+      <div class="section-head"><div><div class="eyebrow">LITTLE MOMENTS</div><h2>Nhật ký yêu thương</h2></div></div>
+      <form id="memoryForm">
+        <label>Tiêu đề<input id="memoryTitle" maxlength="100" placeholder="Một ngày thật đáng nhớ..." required></label>
+        <label>Lời nhắn<textarea id="memoryBody" rows="3" placeholder="Viết điều bạn muốn lưu giữ..."></textarea></label>
+        <button class="primary">Lưu kỷ niệm</button>
+      </form>
+      <div id="memories" class="memories"></div>
     </section>
-    <section class="panel"><div class="section-head"><div><div class="eyebrow">OUR GALLERY</div><h2>Album kỷ niệm</h2></div></div>
-      <form id="photoForm" class="photo-form"><label>Chọn ảnh<input id="photoFile" type="file" accept="image/*" required></label><label>Chú thích<input id="photoCaption" maxlength="120" placeholder="Khoảnh khắc này..."></label><button class="primary">Tải ảnh lên</button></form><p id="photoMsg" class="notice"></p><div id="photos" class="photos"></div>
+    <section class="panel">
+      <div class="section-head"><div><div class="eyebrow">OUR GALLERY</div><h2>Album kỷ niệm</h2></div></div>
+      <form id="photoForm" class="photo-form">
+        <label>Chọn ảnh<input id="photoFile" type="file" accept="image/*" required></label>
+        <label>Chú thích<input id="photoCaption" maxlength="120" placeholder="Khoảnh khắc này..."></label>
+        <button class="primary">Tải ảnh lên</button>
+      </form>
+      <p id="photoMsg" class="notice"></p>
+      <div id="photos" class="photos"></div>
     </section>
     <footer>Được tạo bằng yêu thương, lưu giữ cùng Supabase ♥</footer>
   </section>
 </main>
-<script src="js/config.js"></script><script src="js/app.js"></script>
-</body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
